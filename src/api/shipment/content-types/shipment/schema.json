@@ -1,0 +1,49 @@
+{
+  "kind": "collectionType",
+  "collectionName": "shipments",
+  "info": {
+    "singularName": "shipment",
+    "pluralName": "shipments",
+    "displayName": "shipment"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "order": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::order.order"
+    },
+    "trackingId": {
+      "type": "string"
+    },
+    "courierName": {
+      "type": "string"
+    },
+    "estimatedDelivery": {
+      "type": "datetime"
+    },
+    "currentStatus": {
+      "type": "enumeration",
+      "enum": [
+        "pending",
+        "shipped",
+        "in_transit",
+        "out_for_delivery",
+        "delivered",
+        "returned"
+      ],
+      "default": "pending"
+    },
+    "shippingAddress": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::address.address"
+    },
+    "shipmentLogs": {
+      "type": "json"
+    }
+  }
+}
