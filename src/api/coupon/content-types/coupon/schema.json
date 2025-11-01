@@ -13,16 +13,19 @@
   "attributes": {
     "code": {
       "type": "string",
-      "unique": true,
-      "required": true
+      "required": true,
+      "unique": true
     },
     "description": {
       "type": "text"
     },
     "discountType": {
       "type": "enumeration",
-      "enum": ["percentage", "flat"],
-      "default": "percentage"
+      "default": "percentage",
+      "enum": [
+        "percentage",
+        "flat"
+      ]
     },
     "discountValue": {
       "type": "decimal",
